@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{WAFBench detection accuracy, low-FPR recall, obfuscation robustness (L0$\rightarrow$L3), and CPU/GPU latency percentiles.}
+\label{tab:wafbench-results}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Model & Macro-F1 (L0) & Macro-F1 (L3) & $\Delta$F1 & ROC-AUC & R@0.1\% & CPU p95 (ms) & Size (MB) \\
+\midrule
+cascade\_waf & 0.959 & 0.902 & +0.057 & 0.999 & 0.929 & 9.90 & 3.23 \\
+char\_cnn & 0.912 & 0.317 & +0.595 & 0.972 & 0.895 & 15.05 & 1.20 \\
+rules & 0.919 & 0.373 & +0.546 & 0.928 & 0.856 & 0.10 & 0.00 \\
+tfidf\_lgbm & 0.956 & 0.424 & +0.532 & 0.999 & 0.922 & 2.54 & 0.82 \\
+tfidf\_lr & 0.789 & 0.439 & +0.349 & 0.898 & 0.743 & 1.46 & 0.68 \\
+tfidf\_svc & 0.814 & 0.396 & +0.418 & 0.929 & 0.863 & 3.22 & 1.26 \\
+tiny\_transformer & 0.806 & 0.283 & +0.524 & 0.977 & 0.395 & 3.87 & 2.07 \\
+\bottomrule
+\end{tabular}
+\end{table*}

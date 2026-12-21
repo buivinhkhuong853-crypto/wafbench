@@ -1,0 +1,45 @@
+services:
+  upstream:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "wafbench.serve.echo_upstream:app", "--host", "0.0.0.0", "--port", "9000"]
+    expose:
+      - "9000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  wafbench-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      upstream:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./artifacts/models:/app/artifacts/models:ro
+      - ./logs:/app/logs
+    command:
+      [
+        "wafbench",
+        "proxy",
+        "--upstream",
+        "http://upstream:9000",
+        "--models-dir",
+        "/app/artifacts/models",
+        "--primary",
+        "cascade_waf",
+        "--mode",
+        "block",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8080",
+        "--audit-log",
+        "/app/logs/waf_audit.jsonl",
+      ]

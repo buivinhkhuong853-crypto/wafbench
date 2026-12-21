@@ -1,0 +1,7 @@
+experiment_name: cascade_waf
+seed: 42
+stage1: tfidf_lgbm
+stage2: char_cnn
+max_escalation_rate: 0.15
+deep_canonicalize: true
+use_onnx: true

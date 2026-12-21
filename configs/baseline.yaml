@@ -1,0 +1,35 @@
+experiment_name: baseline_suite
+seed: 42
+max_length: 512
+deep_canonicalize: false
+
+models:
+  - name: rules
+    model_type: rules
+    params:
+      benign_bias: 2.2
+      anomaly_bonus: 0.35
+
+  - name: tfidf_lr
+    model_type: classical
+    params:
+      classifier_type: logistic_regression
+      max_word_features: 8000
+      max_char_features: 16000
+      seed: 42
+
+  - name: tfidf_svc
+    model_type: classical
+    params:
+      classifier_type: linear_svc
+      max_word_features: 8000
+      max_char_features: 16000
+      seed: 42
+
+  - name: tfidf_lgbm
+    model_type: classical
+    params:
+      classifier_type: lightgbm
+      max_word_features: 6000
+      max_char_features: 12000
+      seed: 42

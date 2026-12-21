@@ -1,0 +1,21 @@
+experiment_name: char_cnn_bigru
+seed: 42
+max_length: 512
+deep_canonicalize: false
+
+models:
+  - name: char_cnn
+    model_type: char_cnn
+    params:
+      max_len: 384
+      embed_dim: 64
+      conv_channels: 64
+      gru_hidden: 96
+      dropout: 0.2
+      epochs: 18
+      batch_size: 64
+      learning_rate: 0.0025
+      weight_decay: 0.0001
+      device: auto
+      use_amp: true
+      seed: 42

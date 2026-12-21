@@ -1,0 +1,22 @@
+experiment_name: tiny_transformer
+seed: 42
+max_length: 512
+deep_canonicalize: false
+
+models:
+  - name: tiny_transformer
+    model_type: tiny_transformer
+    params:
+      max_len: 384
+      d_model: 128
+      nhead: 4
+      num_layers: 3
+      dim_feedforward: 256
+      dropout: 0.2
+      epochs: 16
+      batch_size: 64
+      learning_rate: 0.0012
+      weight_decay: 0.02
+      device: auto
+      use_amp: true
+      seed: 42
